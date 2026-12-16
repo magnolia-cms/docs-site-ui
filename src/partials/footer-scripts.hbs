@@ -4,7 +4,7 @@
 <script async src="{{{uiRootPath}}}/js/vendor/medium-zoom.js"></script>
 <script async src="{{{uiRootPath}}}/js/vendor/collapse.js"></script>
 
-<script src="https://cdn.jsdelivr.net/npm/@docsearch/js@4.4.0"></script>
+<script src="https://cdn.jsdelivr.net/npm/@docsearch/js@^5/dist/umd/index.js"></script>
 
 <script type="text/javascript">
 (function() {
@@ -61,17 +61,21 @@
     return itemVersion === selectedVersion;
   }
   
-  // Initialize DocSearch with original parameters (using beta version for correct UI)
+  // DocSearch v5 + Agent Studio. hitsPerPage stays high so the version filter can trim client-side.
   docsearch({
     appId: 'NZWE7TXMBR',
-    apiKey: '9117a4e7751be182a32d4e70a11d176a',
-    indexName: 'magnolia-cms',
+    apiKey: '64998fec49b41e8e2de93b6e957f83a6',
     container: '#searchBar',
-    searchParameters: { 
-      hitsPerPage: 50, // Fetch extra results for client-side filtering
-      attributesToHighlight: ["hierarchy.lvl0"]
+    indices: [{
+      name: 'magnolia-cms',
+      searchParameters: {
+        hitsPerPage: 50,
+        attributesToHighlight: ['hierarchy.lvl0']
+      }
+    }],
+    askAi: {
+      agentId: '643c50be-0819-4ce7-bcc1-918c9c9272df'
     },
-    askAi: 'C6xQL7oXbB6z',
     
     // This function is called on EVERY search result
     // It reads window.__magnoliaVersionFilter which we update when filter changes
